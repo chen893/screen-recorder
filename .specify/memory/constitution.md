@@ -1,50 +1,176 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  ==========================================================================
+  同步影响报告
+  ==========================================================================
+  版本变更: N/A → 1.0.0 (首次创建)
 
-## Core Principles
+  新增原则:
+    1. 用户体验优先 (UX First)
+    2. 跨平台一致性 (Cross-Platform Consistency)
+    3. 质量可验收 (Quality Acceptance)
+    4. 简洁设计 (Simplicity by Design)
+    5. 数据完整性 (Data Integrity)
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+  新增章节:
+    - 技术约束 (Technical Constraints)
+    - 开发工作流 (Development Workflow)
+    - 治理 (Governance)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+  模板同步状态:
+    ✅ .specify/templates/plan-template.md - 无需更新（Constitution Check 使用动态引用）
+    ✅ .specify/templates/spec-template.md - 无需更新（通用模板）
+    ✅ .specify/templates/tasks-template.md - 无需更新（通用模板）
+    ✅ .specify/templates/checklist-template.md - 无需更新（通用模板）
+    ✅ .specify/templates/agent-file-template.md - 无需更新（通用模板）
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+  待办事项:
+    无
+  ==========================================================================
+-->
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+# 智录屏 项目宪法
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+## 核心原则
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### 一、用户体验优先
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+本产品的核心价值在于"一键成片"——用户录完即可直接导出可用宣传片，无需学习复杂的视频编辑技能。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**强制要求**：
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- 所有功能设计必须以降低用户操作门槛为首要目标
+- 默认参数必须能产出"看起来像宣传片"的效果，无需用户调整
+- 新用户首次导出成功率目标：≥ 90%
+- 禁止暴露复杂的时间轴/关键帧编辑界面；仅提供高价值、易理解的参数
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+**理由**：目标用户是不想学习 AE/FCP 的开发者和内容创作者，产品必须开箱即用。
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### 二、跨平台一致性
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+本产品同时支持 Windows 和 macOS，两个平台的用户体验必须保持一致。
+
+**强制要求**：
+
+- 核心功能在两平台必须具备相同能力（若平台限制导致功能不可用，UI 必须置灰并解释原因）
+- 工程文件格式必须跨平台兼容
+- 光标策略统一：原始视频不包含系统光标，由渲染器绘制统一的产品光标
+- 音视频编码参数必须保持一致：MP4(H.264 + AAC)，AAC 48kHz
+- 权限引导流程必须适配各平台特性（尤其 macOS 的屏幕录制/麦克风/输入监控权限）
+
+**理由**：用户可能在多平台间切换使用，体验差异会导致困惑和学习成本。
+
+### 三、质量可验收
+
+所有功能必须有明确的验收标准，且这些标准必须是可测量的。
+
+**强制要求**：
+
+- 音画同步误差必须 ≤ 80ms
+- 镜头运动必须无高频抖动、无越界黑边、无频繁摆动
+- 导出速度目标（硬编）：≥ 1.0x 实时
+- 停止录制后进入预览页必须 ≤ 3 秒
+- 稳定性测试：连续录制导出 20 次无崩溃
+- 所有边界场景（窗口关闭/最小化/尺寸变化/鼠标离开）必须有明确的产品行为定义
+
+**理由**：明确的验收标准确保交付质量可控，避免主观判断导致的争议。
+
+### 四、简洁设计
+
+产品不做 NLE（非线性编辑器），保持功能聚焦。
+
+**强制要求**：
+
+- 禁止引入多轨时间轴、复杂转场、字幕系统、逐帧关键帧曲线编辑
+- MVP 阶段禁止全屏录制、多显示器拼接、摄像头画中画
+- 可控参数必须分档位提供（如镜头强度：弱/中/强），而非连续数值调节
+- 模板参数在设计时预设好，用户仅需选择模板名称
+- 复杂度引入必须经过明确论证并记录在 Complexity Tracking 表中
+
+**理由**：功能膨胀会稀释核心价值，保持简洁才能确保"录完即成片"的承诺。
+
+### 五、数据完整性
+
+工程文件是用户资产，必须确保可靠性和可恢复性。
+
+**强制要求**：
+
+- 工程必须为目录结构（便于外部备份和故障恢复）
+- 事件轨使用 JSONL 格式（按行 JSON），支持增量写入且单行损坏不影响全文件
+- 所有时间戳必须使用单调时钟，记录相对录制开始的 `t_ns:int64`（纳秒）
+- 鼠标坐标必须归一化存储（`[0,1]`），并同时保留调试用的像素坐标字段
+- 崩溃不得损坏已录制的工程数据
+- 删除工程必须二次确认并显示预计释放空间
+
+**理由**：录制内容可能无法重现，数据丢失对用户的损失是不可挽回的。
+
+## 技术约束
+
+### 平台与工具
+
+- **目标平台**：Windows 10/11，macOS 13+
+- **输出格式**：MP4 容器，H.264 视频编码（优先硬编），AAC 48kHz 音频
+- **画布比例**：固定 16:9（MVP 阶段）
+- **帧率**：60fps（若录制帧率更低则使用录制帧率，不做帧插值）
+- **关键帧间隔**：2 秒
+
+### 编码质量预设
+
+| 预设 | 输出分辨率 | 目标码率 |
+|------|------------|----------|
+| 720p | 1280×720 | 6 Mbps |
+| 1080p（默认） | 1920×1080 | 12 Mbps |
+| 原始 | 最长边 ≤ 3840 | 16–35 Mbps |
+
+### 事件采集规范
+
+- 鼠标位置采样：120Hz 或事件驱动 + 限频
+- 坐标存储：归一化到 `[0,1]`，以目标窗口内容左上角为原点
+- 点击事件：记录左/右键 down/up
+- 窗口几何变化：必须记录位置/尺寸/DPI scale 变化
+
+## 开发工作流
+
+### 代码质量
+
+- 所有 PR 必须通过代码审查
+- 关键路径（录制、导出、事件采集）必须有集成测试覆盖
+- 性能关键代码必须有 benchmark 并在 CI 中运行
+
+### 测试矩阵（MVP）
+
+- Windows：100% DPI、150% DPI、双屏不同 DPI
+- macOS：Retina/非 Retina；各权限组合
+- 目标窗口类型：Chrome、VSCode、原生设置窗口
+- 边界场景：窗口移动/缩放/最小化/关闭、鼠标进出窗口
+
+### 文档语言
+
+所有项目文档必须使用中文撰写，包括但不限于：
+- 规格说明 (spec)
+- 实施计划 (plan)
+- 任务列表 (tasks)
+- 代码注释中的复杂逻辑说明
+
+## 治理
+
+### 宪法修订流程
+
+1. 提出修订提案，说明变更内容和理由
+2. 在团队内进行讨论和评审
+3. 达成共识后更新本文档
+4. 更新版本号（遵循语义化版本规范）
+5. 检查并同步受影响的模板和指导文件
+
+### 版本控制策略
+
+- **MAJOR**：移除或重新定义核心原则（破坏性变更）
+- **MINOR**：新增原则或章节，实质性扩展现有指导
+- **PATCH**：措辞澄清、格式修正、非语义性调整
+
+### 合规性检查
+
+- 每次功能规划（/speckit.plan）必须执行 Constitution Check
+- 所有 PR 和代码审查必须验证是否符合本宪法原则
+- 复杂度引入必须有书面论证
+
+**版本**: 1.0.0 | **批准日期**: 2025-12-17 | **最后修订**: 2025-12-17
